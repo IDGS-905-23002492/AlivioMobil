@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_inicio"
+        android:icon="@android:drawable/ic_dialog_dialer" android:title="Inicio" />
+    <item
+        android:id="@+id/nav_recetas"
+        android:icon="@android:drawable/ic_menu_agenda" android:title="Recetas" />
+    <item
+        android:id="@+id/nav_kioscos"
+        android:icon="@android:drawable/ic_dialog_map" android:title="Kioscos" />
+    <item
+        android:id="@+id/nav_avisos"
+        android:icon="@android:drawable/ic_popup_reminder" android:title="Avisos" />
+    <item
+        android:id="@+id/nav_perfil"
+        android:icon="@android:drawable/ic_menu_myplaces" android:title="Perfil" />
+</menu>
