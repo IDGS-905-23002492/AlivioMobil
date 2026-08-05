@@ -1,97 +1,222 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/alivio_bg_gray"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@color/alivio_bg_gray">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Mi expediente"
-        android:textColor="@color/alivio_blue_primary"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Datos de afiliación institucional del paciente"
-        android:textColor="@color/text_muted"
-        android:textSize="14sp"
-        android:layout_marginBottom="20dp"/>
-
-    <com.google.android.material.card.MaterialCardView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        app:cardCornerRadius="12dp"
-        app:cardBackgroundColor="@color/alivio_white"
-        app:strokeWidth="0dp">
+        android:orientation="vertical"
+        android:paddingBottom="80dp">
 
+        <!-- Header azul -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="180dp"
+            android:background="@color/alivio_blue_primary"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:gravity="center"
+            android:padding="20dp">
+
+            <!-- Avatar circular simple -->
+            <FrameLayout
+                android:layout_width="72dp"
+                android:layout_height="72dp">
+
+                <View
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/bg_avatar_circle"/>
+
+                <TextView
+                    android:id="@+id/tvAvatarIniciales"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text=" "
+                    android:textColor="@color/alivio_white"
+                    android:textSize="24sp"
+                    android:textStyle="bold"/>
+            </FrameLayout>
 
             <TextView
+                android:id="@+id/tvPerfilNombre"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nombre Completo"
-                android:textColor="@color/text_muted"
-                android:textSize="12sp"
-                android:textStyle="bold"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="María Pérez Solís"
-                android:textColor="@color/text_dark"
-                android:textSize="16sp"
+                android:text="Cargando..."
+                android:textColor="@color/alivio_white"
+                android:textSize="18sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="12dp"/>
+                android:layout_marginTop="10dp"/>
 
             <TextView
+                android:id="@+id/tvPerfilRol"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Número de Seguridad Social (NSS)"
-                android:textColor="@color/text_muted"
-                android:textSize="12sp"
-                android:textStyle="bold"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="4123-87-9912"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:layout_marginBottom="12dp"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Clínica / Adscripción"
-                android:textColor="@color/text_muted"
-                android:textSize="12sp"
-                android:textStyle="bold"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="IMSS - UMF 78"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"/>
+                android:text=""
+                android:textColor="#BFDBFE"
+                android:textSize="13sp"
+                android:layout_marginTop="2dp"/>
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
 
-    <Button
-        android:id="@+id/btnLogout"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:text="Cerrar sesión"
-        android:textColor="@color/status_red"
-        android:backgroundTint="#FEE2E2"
-        android:textStyle="bold"
-        app:cornerRadius="8dp"
-        style="@style/Widget.MaterialComponents.Button.UnelevatedButton"/>
-</LinearLayout>
+        <!-- Título sección -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mi expediente"
+            android:textColor="@color/alivio_blue_primary"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Datos de afiliación institucional"
+            android:textColor="@color/text_muted"
+            android:textSize="13sp"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="14dp"/>
+
+        <!-- Card con datos -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardBackgroundColor="@color/alivio_white"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <!-- Nombre -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="NOMBRE COMPLETO"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/tvDatoNombre"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/text_dark"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="14dp"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="#F1F5F9" android:layout_marginBottom="14dp"/>
+
+                <!-- Email -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CORREO ELECTRÓNICO"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/tvDatoEmail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="14dp"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="#F1F5F9" android:layout_marginBottom="14dp"/>
+
+                <!-- Teléfono -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TELÉFONO"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/tvDatoTelefono"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="14dp"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="#F1F5F9" android:layout_marginBottom="14dp"/>
+
+                <!-- NSS -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="NSS"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/tvDatoNss"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="14dp"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="#F1F5F9" android:layout_marginBottom="14dp"/>
+
+                <!-- Rol -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ROL"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/tvDatoRol"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp"
+                    android:layout_marginTop="2dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Botón logout -->
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp"
+            android:text="Cerrar sesión"
+            android:textColor="@color/status_red"
+            android:backgroundTint="#FEF2F2"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+            app:cornerRadius="12dp"/>
+
+    </LinearLayout>
+</ScrollView>

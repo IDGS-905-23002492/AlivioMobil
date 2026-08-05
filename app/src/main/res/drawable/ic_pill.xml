@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/ic_pill.xml -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Cuerpo de la píldora - mitad izquierda azul -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M24,8 A12,12,0,0,0,12,20 L12,28 A12,12,0,0,0,24,40 L24,8 Z"/>
+    <!-- Cuerpo de la píldora - mitad derecha blanca/gris -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M24,8 A12,12,0,0,1,36,20 L36,28 A12,12,0,0,1,24,40 L24,8 Z"/>
+    <!-- Borde de la píldora -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2563EB"
+        android:strokeWidth="2"
+        android:pathData="M24,8 A12,12,0,0,1,36,20 L36,28 A12,12,0,0,1,12,28 L12,20 A12,12,0,0,1,24,8 Z"/>
+    <!-- Línea divisoria central -->
+    <path
+        android:strokeColor="#2563EB"
+        android:strokeWidth="2"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,8 L24,40"/>
+</vector>

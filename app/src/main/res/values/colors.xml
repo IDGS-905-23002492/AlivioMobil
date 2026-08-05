@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="alivio_blue_primary">#1A56DB</color> <color name="alivio_blue_dark">#0B192C</color>    <color name="alivio_bg_gray">#F4F6F9</color>       <color name="alivio_white">#FFFFFF</color>         <color name="status_green">#10B981</color>        <color name="status_orange">#F59E0B</color>       <color name="status_red">#EF4444</color>          <color name="status_green_light">#E6F4EA</color>
-    <color name="status_orange_light">#FEF3C7</color>
-    <color name="status_red_light">#FCE8E6</color>
+    <color name="alivio_blue_primary">#2563EB</color>
     <color name="alivio_blue_light">#EBF5FF</color>
-
+    <color name="alivio_white">#FFFFFF</color>
     <color name="text_dark">#0F172A</color>
     <color name="text_muted">#64748B</color>
+    <color name="alivio_bg_gray">#F0F4F8</color>
+    <color name="status_green">#10B981</color>
+    <color name="status_orange">#F59E0B</color>
+    <color name="status_red">#EF4444</color>
 </resources>
