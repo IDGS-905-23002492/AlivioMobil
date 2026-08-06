@@ -4,83 +4,170 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/alivio_bg_gray"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:orientation="vertical">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Mis recetas"
-        android:textColor="@color/alivio_blue_primary"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="4 recetas vigentes"
-        android:textColor="@color/text_muted"
-        android:textSize="14sp"
-        android:layout_marginBottom="16dp"/>
-
-    <com.google.android.material.card.MaterialCardView
+    <!-- ══ HEADER AZUL ══ -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="12dp"
-        app:cardBackgroundColor="@color/alivio_white"
-        app:strokeColor="@color/status_green"
-        app:strokeWidth="1.5dp">
+        android:background="@color/alivio_blue_primary"
+        android:orientation="vertical"
+        android:paddingTop="36dp"
+        android:paddingBottom="20dp"
+        android:paddingHorizontal="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mis recetas"
+            android:textColor="@color/alivio_white"
+            android:textSize="22sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvTotalRecetas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cargando..."
+            android:textColor="#BFDBFE"
+            android:textSize="13sp"
+            android:layout_marginTop="2dp"/>
+    </LinearLayout>
+
+    <!-- ══ FILTROS ══ -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:background="@color/alivio_white"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp">
 
         <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            >
+
+            <Button
+                android:id="@+id/btnFiltroTodas"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:text="Todas"
+                android:textSize="12sp"
+                android:backgroundTint="@color/alivio_blue_primary"
+                android:textColor="@color/alivio_white"
+                app:cornerRadius="17dp"/>
+
+            <Button
+                android:id="@+id/btnFiltroListas"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="8dp"
+                android:text="Listas"
+                android:textSize="12sp"
+                android:backgroundTint="#F3F4F6"
+                android:textColor="@color/text_dark"
+                app:cornerRadius="17dp"/>
+
+            <Button
+                android:id="@+id/btnFiltroPendientes"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="8dp"
+                android:text="Pendientes"
+                android:textSize="12sp"
+                android:backgroundTint="#F3F4F6"
+                android:textColor="@color/text_dark"
+                app:cornerRadius="17dp"/>
+
+            <Button
+                android:id="@+id/btnFiltroParciales"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="8dp"
+                android:text="Parciales"
+                android:textSize="12sp"
+                android:backgroundTint="#F3F4F6"
+                android:textColor="@color/text_dark"
+                app:cornerRadius="17dp"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- ══ LOADER ══ -->
+    <LinearLayout
+        android:id="@+id/layoutLoadingRecetas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="40dp"
+        android:visibility="visible">
+
+        <ImageView
+            android:id="@+id/imgPillRecetas"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_pill"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cargando recetas..."
+            android:textColor="@color/text_muted"
+            android:textSize="13sp"
+            android:layout_marginTop="10dp"/>
+    </LinearLayout>
+
+    <!-- ══ ESTADO VACÍO ══ -->
+    <LinearLayout
+        android:id="@+id/layoutEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="48dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:src="@android:drawable/ic_menu_agenda"
+            app:tint="#CBD5E1"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sin recetas"
+            android:textColor="@color/text_dark"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginTop="14dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No tienes recetas con este filtro"
+            android:textColor="@color/text_muted"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:layout_marginTop="6dp"/>
+    </LinearLayout>
+
+    <!-- ══ LISTA DINÁMICA ══ -->
+    <ScrollView
+        android:id="@+id/scrollRecetas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/containerRecetas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:paddingBottom="80dp"/>
+    </ScrollView>
 
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="RX-2026-00147"
-                    android:textColor="@color/text_muted"
-                    android:textStyle="bold"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:text="Vence: 28 Jul"
-                    android:textColor="@color/text_muted"/>
-            </RelativeLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Dr. Alejandro Ruiz Morales"
-                android:textColor="@color/text_dark"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:layout_marginTop="8dp"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="IMSS UMF-78 • Paracetamol / Metformina"
-                android:textColor="@color/text_muted"
-                android:textSize="13sp"/>
-
-            <Button
-                android:id="@+id/btnVerQRDeMódulo"
-                android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:text="Ver QR de Retiro"
-                android:textSize="12sp"
-                android:layout_gravity="end"
-                android:layout_marginTop="12dp"
-                android:backgroundTint="@color/alivio_blue_primary"
-                android:textColor="@color/alivio_white"
-                app:cornerRadius="6dp"/>
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
 </LinearLayout>

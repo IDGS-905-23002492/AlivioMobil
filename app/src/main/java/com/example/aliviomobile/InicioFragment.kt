@@ -89,19 +89,9 @@ class InicioFragment : Fragment() {
                 if (recetasResp.isSuccessful) {
                     val recetas = recetasResp.body() ?: emptyList()
 
-                    val listas = recetas.count { r ->
-                        val s = (r.estatus ?: r.estado ?: "").lowercase()
-                        s.contains("lista") || s.contains("liberada") || s.contains("disponible")
-                    }
-                    val pendientes = recetas.count { r ->
-                        val s = (r.estatus ?: r.estado ?: "").lowercase()
-                        s.contains("pendiente")
-                    }
-                    val parciales = recetas.count { r ->
-                        val s = (r.estatus ?: r.estado ?: "").lowercase()
-                        s.contains("parcial")
-                    }
-
+                    val listas = recetas.count { it.isListaParaRecoger() }
+                    val pendientes = recetas.count { it.isPendiente() }
+                    val parciales  = recetas.count { it.isParcial() }
                     tvContListas.text     = listas.toString()
                     tvContPendientes.text = pendientes.toString()
                     tvContParciales.text  = parciales.toString()

@@ -9,6 +9,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
+import android.widget.LinearLayout
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -52,7 +53,7 @@ class KioscosFragment : Fragment() {
 
         val vista = inflater.inflate(R.layout.fragment_kioscos, container, false)
 
-        val btnVolver = vista.findViewById<ImageButton>(R.id.btnVolverKioscos)
+        val btnVolver = vista.findViewById<LinearLayout>(R.id.btnVolverKioscos)
         btnVolver.setOnClickListener {
             val nav = activity?.findViewById<BottomNavigationView>(R.id.bottomNavigation)
             nav?.selectedItemId = R.id.nav_inicio
