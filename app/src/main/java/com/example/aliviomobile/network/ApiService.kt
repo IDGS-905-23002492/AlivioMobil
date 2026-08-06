@@ -1,5 +1,6 @@
 package com.example.aliviomobile.network
 
+import com.example.aliviomobile.data.KioskoPublicoDto
 import com.example.aliviomobile.network.models.LoginRequest
 import com.example.aliviomobile.network.models.LoginResponse
 import com.example.aliviomobile.network.models.PerfilResponse
@@ -43,5 +44,5 @@ interface ApiService {
 
     // ── KIOSCOS PÚBLICOS ──────────────────────────────────
     @GET("api/publico/kioskos")
-    suspend fun getKioskosPublicos(): Response<List<Any>>
+    suspend fun getKioskosPublicos(): Response<List<KioskoPublicoDto>>
 }
