@@ -40,7 +40,7 @@ class AvisosFragment : Fragment() {
 
         // ── Cargar notificaciones ──
         cargarNotificaciones(tvSinLeer, layoutLoading, layoutEmpty,
-            scrollAvisos, containerAvisos, imgPill, inflater)
+            scrollAvisos, containerAvisos, imgPill)
 
         // ── Marcar todas como leídas ──
         tvMarcarLeidas.setOnClickListener {
@@ -56,8 +56,7 @@ class AvisosFragment : Fragment() {
         layoutEmpty: LinearLayout,
         scroll: ScrollView,
         container: LinearLayout,
-        imgPill: ImageView,
-        inflater: LayoutInflater
+        imgPill: ImageView
     ) {
         lifecycleScope.launch {
             try {
@@ -67,27 +66,27 @@ class AvisosFragment : Fragment() {
                 imgPill.clearAnimation()
                 layoutLoading.visibility = View.GONE
 
-                if (resp.isSuccessful) {
-                    val notifs = resp.body() ?: emptyList()
+                if (resp.isSuccessful && !resp.body().isNullOrEmpty()) {
+                    val notifs = resp.body()!!
 
-                    if (notifs.isEmpty()) {
-                        layoutEmpty.visibility = View.VISIBLE
-                        tvSinLeer.text = ""
-                    } else {
-                        val sinLeer = notifs.count { !it.leida }
-                        tvSinLeer.text = if (sinLeer > 0) "$sinLeer sin leer" else "Todas leídas"
-                        scroll.visibility = View.VISIBLE
-                        mostrarNotificaciones(notifs, container, inflater, token)
-                    }
+                    val sinLeer = notifs.count { !it.leida }
+                    tvSinLeer.text = if (sinLeer > 0) "$sinLeer sin leer" else "Todas leídas"
+
+                    layoutEmpty.visibility = View.GONE
+                    scroll.visibility = View.VISIBLE
+                    mostrarNotificaciones(notifs, container, token, tvSinLeer)
                 } else {
                     layoutEmpty.visibility = View.VISIBLE
+                    scroll.visibility = View.GONE
                     tvSinLeer.text = ""
                 }
 
             } catch (e: Exception) {
                 imgPill.clearAnimation()
                 layoutLoading.visibility = View.GONE
+                scroll.visibility = View.GONE
                 layoutEmpty.visibility   = View.VISIBLE
+                tvSinLeer.text = ""
             }
         }
     }
@@ -95,13 +94,18 @@ class AvisosFragment : Fragment() {
     private fun mostrarNotificaciones(
         notifs: List<NotificacionDto>,
         container: LinearLayout,
-        inflater: LayoutInflater,
-        token: String
+        token: String,
+        tvSinLeer: TextView
     ) {
         container.removeAllViews()
 
-        notifs.forEach { notif ->
-            // Crear card dinámicamente
+        // Lista mutable local para llevar el control de estados de lectura
+        val listaEstadoLocal = notifs.map { it to it.leida }.toMutableList()
+
+        listaEstadoLocal.forEachIndexed { index, pair ->
+            val notif = pair.first
+            var estaLeida = pair.second
+
             val cardView = MaterialCardView(requireContext()).apply {
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
@@ -109,8 +113,9 @@ class AvisosFragment : Fragment() {
                 ).also { it.bottomMargin = dpToPx(10) }
                 radius = dpToPx(12).toFloat()
                 cardElevation = dpToPx(2).toFloat()
+                strokeWidth = 0
                 setCardBackgroundColor(
-                    if (!notif.leida) Color.WHITE else Color.parseColor("#F9FAFB")
+                    if (!estaLeida) Color.WHITE else Color.parseColor("#F8FAFC")
                 )
             }
 
@@ -120,16 +125,29 @@ class AvisosFragment : Fragment() {
                 setPadding(dpToPx(14), dpToPx(14), dpToPx(14), dpToPx(14))
             }
 
-            // Ícono según tipo
+            // Selección de ícono y color por evento
+            val tipoNormalizado = notif.tipo?.lowercase() ?: ""
+            val (drawableRes, colorHex) = when {
+                tipoNormalizado.contains("receta") || tipoNormalizado.contains("asignad") ->
+                    Pair(android.R.drawable.ic_menu_agenda, "#2563EB")
+
+                tipoNormalizado.contains("surtid") || tipoNormalizado.contains("entrega") ->
+                    Pair(android.R.drawable.checkbox_on_background, "#10B981")
+
+                tipoNormalizado.contains("liberac") || tipoNormalizado.contains("list") ->
+                    Pair(android.R.drawable.ic_dialog_map, "#D97706")
+
+                tipoNormalizado.contains("alerta") || tipoNormalizado.contains("venc") ->
+                    Pair(android.R.drawable.ic_dialog_alert, "#EF4444")
+
+                else ->
+                    Pair(android.R.drawable.ic_popup_reminder, "#6B7280")
+            }
+
             val icono = ImageView(requireContext()).apply {
-                layoutParams = LinearLayout.LayoutParams(dpToPx(36), dpToPx(36))
-                setImageResource(android.R.drawable.ic_popup_reminder)
-                val color = when (notif.tipo?.lowercase()) {
-                    "receta", "liberacion" -> Color.parseColor("#10B981")
-                    "alerta", "error"      -> Color.parseColor("#EF4444")
-                    else                   -> Color.parseColor("#F59E0B")
-                }
-                setColorFilter(color)
+                layoutParams = LinearLayout.LayoutParams(dpToPx(32), dpToPx(32))
+                setImageResource(drawableRes)
+                setColorFilter(Color.parseColor(colorHex))
             }
 
             val textos = LinearLayout(requireContext()).apply {
@@ -160,9 +178,17 @@ class AvisosFragment : Fragment() {
                 setPadding(0, dpToPx(3), 0, 0)
             }
 
-            // Punto azul si no leída
-            if (!notif.leida) {
-                val punto = View(requireContext()).apply {
+            textos.addView(tvTitulo)
+            textos.addView(tvMensaje)
+            textos.addView(tvFecha)
+
+            row.addView(icono)
+            row.addView(textos)
+
+            // Indicador azul de no leído
+            var puntoIndicador: View? = null
+            if (!estaLeida) {
+                puntoIndicador = View(requireContext()).apply {
                     layoutParams = LinearLayout.LayoutParams(dpToPx(8), dpToPx(8)).also {
                         it.marginStart = dpToPx(8)
                     }
@@ -171,27 +197,29 @@ class AvisosFragment : Fragment() {
                         setColor(Color.parseColor("#2563EB"))
                     }
                 }
-                row.addView(icono)
-                textos.addView(tvTitulo)
-                textos.addView(tvMensaje)
-                textos.addView(tvFecha)
-                row.addView(textos)
-                row.addView(punto)
-            } else {
-                row.addView(icono)
-                textos.addView(tvTitulo)
-                textos.addView(tvMensaje)
-                textos.addView(tvFecha)
-                row.addView(textos)
+                row.addView(puntoIndicador)
             }
 
             cardView.addView(row)
 
-            // Tap → marcar como leída
+            // ClickListener corregido sin errores de tipos
             cardView.setOnClickListener {
-                if (!notif.leida && notif.id != null) {
-                    marcarLeida(notif.id, token)
-                    cardView.setCardBackgroundColor(Color.parseColor("#F9FAFB"))
+                if (!estaLeida) {
+                    estaLeida = true
+                    listaEstadoLocal[index] = Pair(notif, true)
+
+                    notif.id?.let { idNotif ->
+                        marcarLeida(idNotif, token)
+                    }
+
+                    cardView.setCardBackgroundColor(Color.parseColor("#F8FAFC"))
+
+                    puntoIndicador?.let { p ->
+                        row.removeView(p)
+                    }
+
+                    val sinLeerRestantes = listaEstadoLocal.count { !it.second }
+                    tvSinLeer.text = if (sinLeerRestantes > 0) "$sinLeerRestantes sin leer" else "Todas leídas"
                 }
             }
 
@@ -213,10 +241,15 @@ class AvisosFragment : Fragment() {
                 val token = sessionManager.getBearerToken()
                 RetrofitClient.instance.marcarTodasLeidas(token)
                 tvSinLeer.text = "Todas leídas"
-                // Poner fondo gris a todas las cards
+
                 for (i in 0 until container.childCount) {
-                    (container.getChildAt(i) as? MaterialCardView)
-                        ?.setCardBackgroundColor(Color.parseColor("#F9FAFB"))
+                    val card = container.getChildAt(i) as? MaterialCardView
+                    card?.setCardBackgroundColor(Color.parseColor("#F8FAFC"))
+
+                    val row = card?.getChildAt(0) as? LinearLayout
+                    if (row != null && row.childCount > 2) {
+                        row.removeViewAt(2)
+                    }
                 }
             } catch (_: Exception) { }
         }

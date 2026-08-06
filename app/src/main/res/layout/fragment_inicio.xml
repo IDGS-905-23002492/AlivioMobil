@@ -27,7 +27,6 @@
                 android:orientation="vertical"
                 android:layout_centerVertical="true">
 
-                <!-- ID NUEVO: tvSaludo -->
                 <TextView
                     android:id="@+id/tvSaludo"
                     android:layout_width="wrap_content"
@@ -36,7 +35,6 @@
                     android:textColor="#BFDBFE"
                     android:textSize="14sp"/>
 
-                <!-- ID NUEVO: tvNombreUsuario -->
                 <TextView
                     android:id="@+id/tvNombreUsuario"
                     android:layout_width="wrap_content"
@@ -48,13 +46,16 @@
                     android:layout_marginTop="2dp"/>
             </LinearLayout>
 
-            <!-- Campana -->
+            <!-- Campana con ID para clic -->
             <ImageView
+                android:id="@+id/btnCampanaHeader"
                 android:layout_width="28dp"
                 android:layout_height="28dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:src="@android:drawable/ic_popup_reminder"
+                android:clickable="true"
+                android:focusable="true"
                 app:tint="@color/alivio_white"/>
         </RelativeLayout>
 
@@ -91,7 +92,6 @@
                     android:layout_marginStart="12dp"
                     android:orientation="vertical">
 
-                    <!-- ID NUEVO: tvResumenAlerta -->
                     <TextView
                         android:id="@+id/tvResumenAlerta"
                         android:layout_width="wrap_content"
@@ -151,7 +151,6 @@
                     android:orientation="vertical"
                     android:padding="14dp"
                     android:gravity="center">
-                    <!-- ID NUEVO: tvContadorListas -->
                     <TextView
                         android:id="@+id/tvContadorListas"
                         android:layout_width="wrap_content"
@@ -191,7 +190,6 @@
                     android:orientation="vertical"
                     android:padding="14dp"
                     android:gravity="center">
-                    <!-- ID NUEVO: tvContadorPendientes -->
                     <TextView
                         android:id="@+id/tvContadorPendientes"
                         android:layout_width="wrap_content"
@@ -231,7 +229,6 @@
                     android:orientation="vertical"
                     android:padding="14dp"
                     android:gravity="center">
-                    <!-- ID NUEVO: tvContadorParciales -->
                     <TextView
                         android:id="@+id/tvContadorParciales"
                         android:layout_width="wrap_content"
@@ -430,6 +427,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="10dp">
+
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -438,113 +436,25 @@
                 android:textColor="@color/text_dark"
                 android:textStyle="bold"
                 android:textSize="15sp"/>
+
             <TextView
+                android:id="@+id/tvVerTodasNotif"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Ver todas"
                 android:textColor="@color/alivio_blue_primary"
-                android:textSize="13sp"/>
+                android:textSize="13sp"
+                android:clickable="true"
+                android:focusable="true"/>
         </LinearLayout>
 
-        <!-- Notificación 1 -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- Contenedor dinámico donde Kotlin insertará las notificaciones reales -->
+        <LinearLayout
+            android:id="@+id/containerNotifInicio"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="8dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp"
-            app:strokeWidth="0dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="14dp"
-                android:gravity="center_vertical">
-                <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:src="@android:drawable/checkbox_on_background"
-                    app:tint="@color/status_green"/>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginStart="12dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Receta liberada"
-                        android:textColor="@color/text_dark"
-                        android:textStyle="bold"
-                        android:textSize="13sp"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Tu receta RX-2026-00147 está lista"
-                        android:textColor="@color/text_muted"
-                        android:textSize="12sp"
-                        android:layout_marginTop="2dp"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Hace 2 horas"
-                        android:textColor="@color/text_muted"
-                        android:textSize="11sp"
-                        android:layout_marginTop="2dp"/>
-                </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Notificación 2 -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="8dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp"
-            app:strokeWidth="0dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="14dp"
-                android:gravity="center_vertical">
-                <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:src="@android:drawable/ic_menu_info_details"
-                    app:tint="@color/alivio_blue_primary"/>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginStart="12dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Medicamentos disponibles"
-                        android:textColor="@color/text_dark"
-                        android:textStyle="bold"
-                        android:textSize="13sp"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Kiosco IMSS Reforma tiene todos tus medicamentos"
-                        android:textColor="@color/text_muted"
-                        android:textSize="12sp"
-                        android:layout_marginTop="2dp"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Hace 3 horas"
-                        android:textColor="@color/text_muted"
-                        android:textSize="11sp"
-                        android:layout_marginTop="2dp"/>
-                </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"/>
 
     </LinearLayout>
 </ScrollView>
