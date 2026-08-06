@@ -11,7 +11,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val btnIrALogin = findViewById<Button>(R.id.btnIrALogin)
+        val btnIrALogin = findViewById<Button>(R.id.btnIrLogin)
 
         // Al pulsar en "Iniciar sesión", se abre el formulario detallado
         btnIrALogin.setOnClickListener {
