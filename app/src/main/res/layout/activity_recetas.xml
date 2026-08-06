@@ -7,6 +7,7 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <!-- Encabezado -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -16,60 +17,28 @@
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/tvTotalRecetas"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="4 recetas en total"
+        android:layout_marginBottom="16dp"
+        android:text="Recetas disponibles"
         android:textColor="@color/text_muted"
-        android:textSize="14sp"
-        android:layout_marginBottom="16dp"/>
+        android:textSize="14sp" />
 
-    <com.google.android.material.card.MaterialCardView
+    <!-- ScrollView para scroll cuando haya muchas recetas -->
+    <ScrollView
+        android:id="@+id/scrollRecetas"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardCornerRadius="12dp"
-        app:cardBackgroundColor="@color/alivio_white"
-        app:strokeColor="@color/status_green"
-        android:strokeWidth="1"
-        app:strokeWidth="1dp"> <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- Contenedor DINÁMICO donde el código Kotlin insertará las tarjetas (item_receta) -->
+        <LinearLayout
+            android:id="@+id/containerRecetas"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="RX-2026-00147 • 28 May 2026"
-            android:textColor="@color/text_muted"
-            android:textSize="12sp"
-            android:textStyle="bold"/>
+            android:orientation="vertical" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Dr. Alejandro Ruiz Morales"
-            android:textColor="@color/text_dark"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginTop="4dp"/>
+    </ScrollView>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="IMSS UMF-78 — 3 Medicamentos"
-            android:textColor="@color/text_muted"
-            android:textSize="13sp"/>
-
-        <Button
-            android:id="@+id/btnVerQR"
-            android:layout_width="wrap_content"
-            android:layout_height="36dp"
-            android:text="Ver QR de Retiro"
-            android:textSize="12sp"
-            android:layout_gravity="end"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="@color/alivio_blue_primary"
-            android:textColor="@color/alivio_white"/>
-    </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
 </LinearLayout>

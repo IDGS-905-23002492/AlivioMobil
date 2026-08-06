@@ -75,6 +75,7 @@
                 android:textStyle="bold"
                 android:background="@drawable/bg_status_badge"/>
 
+            <!-- CAMBIA ESTO EN item_receta.xml -->
             <Button
                 android:id="@+id/btnItemVerQR"
                 android:layout_width="wrap_content"
@@ -84,8 +85,8 @@
                 android:textSize="12sp"
                 android:textColor="@color/alivio_white"
                 android:backgroundTint="@color/alivio_blue_primary"
-                android:visibility="gone"
-                app:cornerRadius="8dp"/>
+                android:visibility="visible"
+            app:cornerRadius="8dp"/>
         </RelativeLayout>
     </LinearLayout>
 
